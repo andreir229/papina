@@ -441,9 +441,10 @@
         function initializeDatePickers() {
             if (ALL_RECORDS.length === 0) return;
 
-            const dates = ALL_RECORDS.map(r => r.week_starting_date).sort();
+            const dates = [...new Set(ALL_RECORDS.map(r => r.week_starting_date))].sort();
             const minDate = dates[0];
             const maxDate = dates[dates.length - 1];
+            const defaultStartDate = dates[Math.max(0, dates.length - 10)];
 
             const startDateInput = document.getElementById('startDate');
             const endDateInput = document.getElementById('endDate');
@@ -453,7 +454,7 @@
             endDateInput.min = minDate;
             endDateInput.max = maxDate;
 
-            startDateInput.value = minDate;
+            startDateInput.value = defaultStartDate;
             endDateInput.value = maxDate;
         }
 
